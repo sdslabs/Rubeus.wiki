@@ -54,7 +54,7 @@ RWindowComponent * GameWindow = new RWindowComponent("Hello World",
                                                       EWindowParameters::WINDOWED_MODE,
 						      EWindowParameters::NON_RESIZABLE_WINDOW,
 						      0);
-// Initialises a window. Look up RWindowComponent for now details.
+// Initialises a window. Look up RWindowComponent for more details.
 while(!GameWindow->closed())
 {
 	GameWindow->clearWindow();
