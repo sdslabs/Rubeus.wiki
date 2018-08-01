@@ -1,0 +1,11 @@
+# Getting Started
+Rubeus has different sub-systems working in unison to realise your ideas. The final architecture is yet to be developed, but at least this wiki entry will help you get familiar with thw working of Rubeus' different sub-systems.
+
+* **[[Guerrilla Renderer]]**
+* **[[Awerere Physics Engine]]**
+* **[[Sound Manager]]**
+* **[[Resource Loader]]**
+
+## Architecture Related Ideas Implemented
+* **[[Multithreaded Design]]**
+  * [[Message Based Communication]]
