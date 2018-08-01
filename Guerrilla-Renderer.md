@@ -21,30 +21,23 @@ using namespace RML;
 // Adds a custom maths library, being developed to work for Rubeus
 
 RShaderComponent * shader = new RShaderComponent("Shaders/basic.vert", "Shaders/basic.frag");
-/* 
-These shaders are present in the repository. These are very simple shaders that just display textures/colours on the screen without any contextual modifications.
-*/
+// These shaders are present in the repository. These are very simple shaders that just display textures/colours on the 
+// screen without any contextual modifications.
 
 RStaticLayer * layer = new RStaticLayer(*shader);
-/*
-StaticLayer class is an implementation of the Layer class that is customised for 2D projections.
-*/
+// StaticLayer class is an implementation of the Layer class that is customised for 2D projections.
 
 RGroup * g = new RGroup(Matrix4::translation(Vector3D(0.0f, 0.0f, 0.0f)) * Matrix4::rotation(0, Vector3D(0, 0, 1)));
-/*
-Each of the group objects can be displaced from the origin in such a way that the objects contained inside the group are also displaced simultaneously. Thus the transform matrices being sent in to the Group constructor help specify the initial trnasform matrix.
-*/
+// Each of the group objects can be displaced from the origin in such a way that the objects contained inside the group 
+// are also displaced simultaneously. Thus the transform matrices being sent in to the Group constructor help specify the 
+// initial transform matrix.
 
 RTexture * texture = new RTexture("Assets/test8.png");
-/*
-Loads a texture which needs to be passed in to Sprite objects to apply textures to sprites
-*/
+// Loads a texture which needs to be passed into Sprite objects to apply textures to sprites
 
 g->add(new RSprite(3.0f, 3.0f, 3.0f, 3.0f, texture));
-/*
-Adds a sprite object that uses the image Assets/test8.png.
-Look up Sprite.h for specific parameter documentation
-*/
+// Adds a sprite object that uses the image Assets/test8.png.
+// Look up Sprite.h for specific parameter documentation
 
 layer0->addGroup(*g);
 // Prepare a group to be added to the rendering queue
