@@ -59,5 +59,7 @@ while(!GameWindow->closed())
 
 }
 ```
+Inspired by:
+* [Sparky Engine](https://github.com/TheCherno/Sparky)
 
 The naive game loop implemented above will be hidden into the engine implementation later when the architecture has been decided.
