@@ -17,7 +17,7 @@ audio_manager->loadTrack(MUSIC_TRACK, TRACK_0, "Assets/bgmusic.wav", 20    , tru
 //                       trackName  , track #, sound file path     , volume, set looping
 audio_manager->loadTrack(SOUND_TRACK, TRACK_0, "Assets/footsteps.wav", 10);
 ```
-* Use `playTrack() to cue music`
+* Use `playTrack()` to cue music
 ```cpp
 audio_manager->playTrack(MUSIC_TRACK, TRACK_0);
 audio_manager->playTrack(SOUND_TRACK, TRACK_0);
