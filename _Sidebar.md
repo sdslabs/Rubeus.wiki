@@ -5,5 +5,5 @@
   * **[[Awerere Physics Engine]]**
   * **[[Sound Manager]]**
   * **[[Input handler]]**
-  * **[[Display Window Component]]**
+  * **[[Window Component]]**
   * **[[Messaging System]]**
