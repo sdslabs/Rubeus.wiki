@@ -4,7 +4,7 @@
 Awerere is a homegrown physics engine under active development, being made to work specifically with Rubeus and the RML(Rubeus Maths Library) library.
 
 Usage in C++:
-* Each game object has a `collider` object attached to it. This `collider` class is accessible in the `Rubeus::Awerere` namespace. Awerere keeps track of all colliders initialised and it currently designed to update the collision status of each object per frame. However, the broad phase algorithm is currently under development.
+* Each game object has a `collider` object attached to it. This `collider` class is accessible in the `Rubeus::Awerere` namespace. Awerere keeps track of all colliders initialised and it is currently designed to update the collision status of each object per frame. However, the broad phase algorithm is currently under development.
 
 * Shapes supported by Awerere:
   * Spheres/circles
