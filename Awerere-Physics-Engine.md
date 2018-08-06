@@ -6,7 +6,7 @@
 Curated by SDSLabs with :heart:
 </p>
 
-(_pronouced as **Auror**_)
+(_pronouced as auror_)
 
 Awerere is a homegrown physics engine under active development, being made to work specifically with Rubeus and the RML(Rubeus Maths Library) library.
 
