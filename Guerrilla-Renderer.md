@@ -63,6 +63,7 @@ RTexture * texture = new RTexture("Assets/test8.png");
 
 g->add(new RSprite(3.0f, 3.0f, 3.0f, 3.0f, texture));
 // Adds a sprite object that uses the image Assets/test8.png.
+// Object is owned by the group, which makes the sprite object not needed to be deleted outside the renderer.
 // Look up Sprite.h for specific parameter documentation
 
 layer0->addGroup(*g);
@@ -85,12 +86,22 @@ while(!GameWindow->closed())
 	GameWindow->updateWindow();
 }
 
+// Always remember to delete owned pointers
 delete shader;
 delete layer;
 delete group;
-delete texture
+delete texture;
 ```
-Inspired by:
-* [Sparky Engine](https://github.com/TheCherno/Sparky)
+
+## Contributor's guide
+Guerrilla Renderer is a member object of a Static Layer class. The layer's `draw()` function uses the member renderer and calls the `submit()` function on the sprite objects which also sends a reference to the layer's renderer and calls the `submit()` function on the passed-in renderer.
+
+This type of a system where the responsibility of adding the sprite to the rendering queue is put on the sprite itself was done to incorporate children group objects in the game object hierarchy.
+
+All group objects also have an overriding `submit()` function that is used by the static layer's `draw()` function, in case one of the children of the parent group object is a group object instead of a game object. To achieve this form of a functional polymorphism, the Group class and the Sprite class inherit from the `RenderableObject` class. The RenderableObject class provides a compulsorily overridable `submit()` function, which is polymorphed to be behaving differently when the object is of group type from when the object is of a game object type.
+
+
+
+Rubeus' Guerrilla renderer is highly inspired by an older version of [Sparky Engine](https://github.com/TheCherno/Sparky), initially a cross-platform, high-performance 2D game engine.
 
 The naive game loop implemented above will be hidden into the engine implementation later when the architecture has been decided.
