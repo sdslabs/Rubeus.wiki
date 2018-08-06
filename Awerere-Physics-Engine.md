@@ -1,4 +1,11 @@
-# Awerere Physics Engine
+<p>
+<h1 align=center><strong>Rubeus: Awerere Physics Engine</strong></h1>
+<p/>
+
+<p align=center>
+Curated by SDSLabs with :heart:
+</p>
+
 (_pronouced as **Auror**_)
 
 Awerere is a homegrown physics engine under active development, being made to work specifically with Rubeus and the RML(Rubeus Maths Library) library.
