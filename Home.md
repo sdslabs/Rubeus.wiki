@@ -16,5 +16,9 @@ Each entry has sample code for the user to help the users understand the Rubeus 
 ## Development Process
 The development on Rubeus is inspired by a lot of popular, well-documented game engines like [Unreal Engine](https://www.unrealengine.com/), [Sparky Engine](https://github.com/TheCherno/Sparky) along with countless articles/blogs on [gamedev.net](https://www.gamedev.net/) and [gamesutra.com](http://www.gamasutra.com/).
 
+Feel free to fork this repo and add any custom feature. However, if you feel Rubeus could use your feature as an enhancement then we won't stop you from opening a PR 😄  .
+
+You can also reach out to us on [chat.sdslabs.co](https://chat.sdslabs.co).
+
 ## Current Status
 The Rubeus engine is currently under active development, which means there are lots of minimally implemented features with a lot of placeholder content. Follow the [contributing guidelines](https://github.com/sdslabs/Rubeus/blob/master/CONTRIBUTING.md) to partake in the development process.
