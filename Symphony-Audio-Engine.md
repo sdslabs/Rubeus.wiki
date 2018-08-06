@@ -1,4 +1,4 @@
-The Rubeus Engine's sound manager, named as 'Symphony' uses SFML's Audio components as its audio cueing library. Symphony's workflow is a hybrid of the OpenGL state machine workflow and SFML's sound buffer loading and cueing.
+The Rubeus Engine's audio engine, named as 'Symphony' uses SFML's Audio components as its backend. Symphony's workflow is a hybrid of the OpenGL state machine workflow and SFML's sound buffer loading and cueing.
 
 Usage in C++:
 * Symphony manages two different types of audio tracks.
