@@ -2,7 +2,7 @@ Rubeus has different sub-systems working in unison to realise your ideas. The fi
 
 * **[[Guerrilla Renderer]]**
 * **[[Awerere Physics Engine]]**
-* **[[Symphony Sound Manager]]**
+* **[[Symphony Audio Engine]]**
 * **[[Resource Loader]]**
 
 ## Architecture Related Ideas Implemented
