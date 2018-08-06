@@ -6,7 +6,7 @@
 Curated by SDSLabs with :heart:
 </p>
 
-(_pronouced as 'auror'_)
+(_pronounced as 'auror'_)
 
 Awerere is a homegrown physics engine under active development, being made to work specifically with Rubeus and the RML(Rubeus Maths Library) library.
 
@@ -17,7 +17,7 @@ Usage in C++:
   * Spheres/circles
     * Defined by center position and radius value
   * Axis aligned bounding boxes/rectangles
-    * Defined by lower left corner position and a upper right corner position
+    * Defined by lower left corner position and an upper right corner position
   * Fixed planes
     * Defined by a normal vector and a point on the plane
 
