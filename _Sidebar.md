@@ -9,4 +9,4 @@
   * **[[Window Component]]**
   * **[[Messaging System]]**
   * **[[Resource Loader]]**
-* **[[Games made on Rubeus]]**
+* **[[Made on Rubeus]]**
