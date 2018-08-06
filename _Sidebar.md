@@ -7,4 +7,5 @@
   * **[[Input handler]]**
   * **[[Window Component]]**
   * **[[Messaging System]]**
+  * **[[Resource Loader]]**
 * **[[Dev-Logs]]**
