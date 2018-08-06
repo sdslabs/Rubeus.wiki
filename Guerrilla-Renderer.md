@@ -1,12 +1,38 @@
-The `GraphicComponents` namespace of this engine is hugely inspired by other modern game engines.
-* The OpenGL rendering pipeline
-  * Layers
-    * Each layer is a completely different collection of groups of game objects.
-    * Each group is a collection of game objects that can be sent to the Guerrilla Renderer.
+<p>
+<h1 align=center><strong>Rubeus: Guerrilla Renderer</strong></h1>
+<p/>
+
+<p align=center>
+Curated by SDSLabs with :heart:
+</p>
+
+Guerrilla Renderer is the standard renderer that Rubeus uses to render 2D sprites. The name _Guerrilla_ comes from the fact that it attempts to add all the sprites to the GPU memory at once, instead of adding them one by one to provide a performance boost. (_which makes the name a bit ironic_)
+
+## User guide:
+
+### The Guerrilla Renderer jargon
+  * #### Layers
+    * Each layer is a collection of groups of game objects.
+    * Each group is a collection of game objects that can be sent to the Guerrilla Renderer to be rendered every frame.
     * The layer is drawn to the screen in a single draw call per frame, which effectively means that more the number of layers, more the number of draw calls(which can reduce performance).
-  * Sprites
-    * Sprite is a collection of all the data required to approximate a particular 2D image or colour on the screen within some specified bounds.
-    * These sprites are added directly to group objects, and these group objects are in turn sent to the Guerrilla Renderer and nothing else is required by the user to be done as such.
+
+  * #### Groups
+    * A `Group` in Guerrilla Renderer can be regarded as a hierarchy of parent and child game objects. 
+    * All the children game objects receive the position and rotation set by their parents in absolute space so that the children game objects are positioned relative to the parent objects. 
+
+  * #### Sprites
+    * Sprite is similar to a POD data structure which contains all the data required to approximate a particular 2D image or colour on the screen within some specified bounds.
+    * These sprites are added directly to group objects, and these group objects are in turn sent to the Guerrilla Renderer and nothing else is required by the user to be done from that point on.
+
+  * #### Game object hierarchies
+    * Each game object also has a Sprite object which is the source of any visual renders we are able to see in the game. These sprite objects are to be specified while constructing the game object. Sprites can be constructed by specifying the colour values in an `RML::Vector4D` structure or a path to the image texture to be used instead of plain colours.
+
+### Notes
+Every layer object contains its own Guerrilla Renderer object. When `draw()` is called on the layer object, the layer object submits all groups of game objects inside it to the corresponding layer's Guerrilla Renderer for drawing.
+
+A `Group` in Guerrilla Renderer can be regarded as a hierarchy of parent and child game objects. All the children game objects receive the position and rotation set by their parents.
+
+A group is also class game object, thus you can add groups within other groups to have a denser group hierarchy. This will allow you to create game objects which recursively inherit the position and rotation of their immediate parents.
 
 Usage in C++:
 
@@ -47,7 +73,8 @@ RWindowComponent * GameWindow = new RWindowComponent("Hello World",
                                                       EWindowParameters::WINDOWED_MODE,
 						      EWindowParameters::NON_RESIZABLE_WINDOW,
 						      0);
-// Initialises a window. Look up RWindowComponent for more details.
+// Initialises a window. Look up WindowComponent for more details.
+
 while(!GameWindow->closed())
 {
 	GameWindow->clearWindow();
@@ -56,8 +83,12 @@ while(!GameWindow->closed())
         // Draws the layer contents to the screen
 
 	GameWindow->updateWindow();
-
 }
+
+delete shader;
+delete layer;
+delete group;
+delete texture
 ```
 Inspired by:
 * [Sparky Engine](https://github.com/TheCherno/Sparky)
