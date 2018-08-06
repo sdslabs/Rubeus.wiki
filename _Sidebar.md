@@ -3,7 +3,7 @@
 * **[[Sub-Systems]]**
   * **[[Guerrilla Renderer]]**
   * **[[Awerere Physics Engine]]**
-  * **[[Symphony Sound Manager]]**
+  * **[[Symphony Audio Engine]]**
   * **[[Input handler]]**
   * **[[Window Component]]**
   * **[[Messaging System]]**
