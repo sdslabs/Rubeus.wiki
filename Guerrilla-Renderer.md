@@ -8,7 +8,7 @@ Curated by SDSLabs with :heart:
 
 Guerrilla Renderer is the standard renderer that Rubeus uses to render 2D sprites. The name _Guerrilla_ comes from the fact that it attempts to add all the sprites to the GPU memory at once, instead of adding them one by one to provide a performance boost. (_which makes the name a bit ironic_)
 
-## User guide:
+## User guide
 
 ### The Guerrilla Renderer jargon
   * #### Layers
