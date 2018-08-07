@@ -22,7 +22,7 @@ Guerrilla Renderer is the standard renderer that Rubeus uses to render 2D sprite
 
   * #### Sprites
     * Sprite is similar to a POD data structure which contains all the data required to approximate a particular 2D image or colour on the screen within some specified bounds.
-    * These sprites are added directly to group objects, and these group objects are in turn sent to the Guerrilla Renderer and nothing else is required by the user to be done from that point on.
+    * These sprites are composited into game objects and such game objects are added directly to group objects. These group objects are in turn sent to the Guerrilla Renderer for rendering and nothing else is required by the user to be done from that point on.
 
   * #### Game object hierarchies
     * Each game object also has a Sprite object which is the source of any visual renders we are able to see in the game. These sprite objects are to be specified while constructing the game object. Sprites can be constructed by specifying the colour values in an `RML::Vector4D` structure or a path to the image texture to be used instead of plain colours.
