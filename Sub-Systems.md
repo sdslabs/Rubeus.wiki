@@ -3,7 +3,7 @@
 <p/>
 
 <p align=center>
-Curated by SDSLabs with :heart:
+Created by SDSLabs with :heart:
 </p>
 
 Rubeus is a constituent of various sub-systems that run the engine by performing specific mutually exhaustive tasks.
