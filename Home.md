@@ -3,7 +3,7 @@
 <p/>
 
 <p align=center>
-Curated by SDSLabs with :heart:
+Created by SDSLabs with :heart:
 </p>
 
 **Rubeus** is a 2D game engine aimed at developing custom game concepts, that anyone can use and mould into suiting their own needs. Rubeus is mainly directed at rendering 2D pixel graphic and 2D animations.
