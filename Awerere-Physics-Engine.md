@@ -22,3 +22,13 @@ Usage in C++:
     * Defined by a normal vector and a point on the plane
 
 Awerere can handle all permutations of collisions amongst all pairs consisting of the above-mentioned shapes.
+
+## Contributor's Guide
+
+Awerere's Collision Engine uses a grid based collision detection algorithm that works in O(n^2) but offers more speed when compared to the naive O(n^2) way to checking collision with every other object in the 2D world.
+
+The engine assumes the world covered by a grid of cells and maintains a string containing binary values for each object of whether that object falls in the region covered by that particular cell. These strings are then logically ORed (boolean algebra) to find whether there is any chance of a collision between objects lying in different cells.
+
+If the OR operations return true (i.e. any non-zero value), then the collision is absolutely calculated and a hit event is generated.
+
+These hit events are then evaluated during the rest of the update loop.
