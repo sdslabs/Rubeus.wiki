@@ -6,7 +6,9 @@
 Created by SDSLabs with :heart:
 </p>
 
-Rubeus has different sub-systems working in unison to realise your ideas. The final architecture is yet to be developed, but at least this wiki entry will help you get familiar with the usage and working of Rubeus' different sub-systems.
+Rubeus is now available for public use. Follow **[[Tutorial: Making a ping-pong game]]** for a quick tutorial on how to use Rubeus.
+
+Rubeus has different sub-systems working in unison to realise your ideas. The final architecture depends heavily on these systems and to get familiar with how these systems work and how to use them, you can check out the wiki entries below.
 
 * **[[Guerrilla Renderer]]**
 * **[[Awerere Physics Engine]]**
