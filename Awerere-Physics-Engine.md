@@ -60,7 +60,7 @@ UBar * Bar = new UBar(
 	true
 );
 ```
-Notice that the `enablePhysics` parameter is now turned to `true` and we have provided the constructor with our own collider objects. Use intellisense and the [Rubeus API documentation](blog.sdslabs.co/Rubeus) to know what each parameter does to the game object.
+Notice that the `enablePhysics` parameter is now turned to `true` and we have provided the constructor with our own collider objects. Use intellisense and the [Rubeus API documentation](https://blog.sdslabs.co/Rubeus) to know what each parameter does to the game object.
 
 3. Run your level by setting `startupLevel = "sample_level"` at the top of `user_init.cpp`.
 
