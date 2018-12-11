@@ -84,4 +84,6 @@ If any of the OR operations return true (i.e. any non-zero value), then the coll
 
 These hit events are then evaluated during the rest of the update loop.
 
-The collision response process of Awerere is completely homegrown and it under active maintainance. There may pop up bugs in objects involving multiple collisions with different types of colliders all at once. If you happen to find such a bug, please look into `tryIntersect()` functions defined for each collider. This function handles the narrow-phase collision detection algorithm. To debug the collision response, looking into `collisionResolution()` under Awerere namespace would be a good place to start looking for bugs.
+The collision response process of Awerere is completely homegrown and it under active maintenance. There may be bugs popping up in game objects involving multiple collisions with different types of colliders all at once. If you happen to find such a bug, please look into `tryIntersect()` functions defined for each collider. These functions handle the narrow-phase collision detection algorithm for each pair of colliders. 
+
+To debug the collision response, looking into `narrowPhaseResolution()` under `Rubeus::Awerere::APhysicsEngine` namespace would be a good place to start looking for bugs.
