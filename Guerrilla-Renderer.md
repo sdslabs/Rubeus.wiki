@@ -25,7 +25,7 @@ Usample_object * sample_object = new Usample_object("sample_object",// Object na
 ```
 4. Run your game.
 
-All game objects that belong to a level (argument \#2) get loaded into memory when Rubeus engine loads that particular level.
+All game objects that belong to a level (argument \#2) get loaded into the renderer when Rubeus engine loads that particular level.
 
 ## Contributor's guide
 Guerrilla Renderer is a member object of a Static Layer class. The layer's `draw()` function uses the member renderer and calls the `submit()` function on the sprite objects which also sends a reference to the layer's renderer and calls the `submit()` function on the passed-in renderer.
