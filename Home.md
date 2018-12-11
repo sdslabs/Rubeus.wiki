@@ -13,7 +13,7 @@ Rubeus' wiki section aims at serving as a developer's guide to using Rubeus.
 
 Each entry has sample code for the user to help the users understand the Rubeus API. However, each entry also has a contributor's guide which aims at explaining the workflow of the engine to people who would like to contribute code to Rubeus. It is recommended to the contributors to read both the user and the contributor guides.
 
-If you want to dive directly into a tutorial on how to use Rubeus, then hop over to [Tutorial: Making a ping pong game](https://github.com/sdslabs/Rubeus/wiki/Home)
+If you want to dive directly into a tutorial on how to use Rubeus, then hop over to a quick tutorial on **[[Making a ping-pong game]]**.
 
 ## Development Process
 The development on Rubeus is inspired by a lot of popular, well-documented game engines like [Unreal Engine](https://www.unrealengine.com/), [Sparky Engine](https://github.com/TheCherno/Sparky), repository structure inspired by [Godot Engine](https://github.com/godotengine/godot) along with countless articles/blogs on [gamedev.net](https://www.gamedev.net/) and [gamesutra.com](http://www.gamasutra.com/).
