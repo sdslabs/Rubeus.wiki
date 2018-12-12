@@ -1,5 +1,5 @@
 <p>
-<h1 align=center><strong>Rubeus: Tutorial</strong></h1>
+<h1 align=center><strong>Rubeus Engine</strong></h1>
 <p/>
 
 <p align=center>
