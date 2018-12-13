@@ -12,7 +12,6 @@ Rubeus is a constituent of various sub-systems that run the engine by performing
 
 Rubeus projects have an `Engine` pointer present in `::Rubeus` namespace for gaining references to these systems. You will find documentation for all the systems below.
 
-1. **[[Rubeus Engine]]**
 1. **[[Guerrilla Renderer]]**
 2. **[[Awerere Physics Engine]]**
 3. **[[Symphony Audio Engine]]**
