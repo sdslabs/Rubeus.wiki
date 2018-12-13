@@ -14,7 +14,7 @@ Resource loader uses pure C++ file I/O to open test file streams and DevIL (form
 
 ## How to use the Resource loader?
 
-Let's see how to use Symphony in C++ code. You would expect to see these scripts inside `begin()` or `onHit()` functions of your levels and objects.
+Let's see how to use the Resource loader in C++ code. You would expect to see these scripts inside `begin()` or `onHit()` functions of your levels and objects.
 
 ```cpp
 // Do not write 'using namespace' outside of function definitions
