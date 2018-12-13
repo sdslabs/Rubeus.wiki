@@ -16,4 +16,4 @@ As of now, window generation is completely on the `REngine` constructor. Support
 
 ## Contributor's Guide
 
-The Window Component present in Rubeus is subjectively "hard-coded" in the Rubeus engine because Awerere expects the window to be present in a specific state before it starts calculating collision. More information on this: **[[Awerere Physics Engine]]**
+The Window Component present in Rubeus is subjectively "hard-coded" in the Rubeus engine because Awerere expects the window to be present in a specific state before it starts calculating collisions. More information on this: **[[Awerere Physics Engine]]**
