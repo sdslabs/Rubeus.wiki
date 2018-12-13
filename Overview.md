@@ -16,5 +16,5 @@ Rubeus has different sub-systems working in unison to realise your ideas. The fi
 * **[[Resource Loader]]**
 
 ## To be included in v2.0
-* **[[Multithreaded Design]]**
-  * [[Message Based Communication]]
+* **Multithreaded Design**
+  * [[Message System]]
