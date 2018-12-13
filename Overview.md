@@ -17,4 +17,4 @@ Rubeus has different sub-systems working in unison to realise your ideas. The fi
 
 ## To be included in v2.0
 * **Multithreaded Design**
-  * [[Message System]]
+  * [[Messaging System]]
