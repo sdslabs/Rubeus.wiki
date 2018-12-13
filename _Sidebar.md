@@ -7,7 +7,7 @@
   * **[[Guerrilla Renderer]]**
   * **[[Awerere Physics Engine]]**
   * **[[Symphony Audio Engine]]**
-  * **[[Input handler]]**
+  * **[[Input Manager]]**
   * **[[Window Component]]**
   * **[[Messaging System]]**
   * **[[Resource Loader]]**
