@@ -15,7 +15,7 @@ Rubeus projects have an `Engine` pointer present in `::Rubeus` namespace for gai
 1. **[[Guerrilla Renderer]]**
 2. **[[Awerere Physics Engine]]**
 3. **[[Symphony Audio Engine]]**
-4. **[[Input Handler]]**
+4. **[[Input Manager]]**
 5. **[[Window Component]]**
 6. **[[Messaging System]]**
 7. **[[Resource Loader]]**
