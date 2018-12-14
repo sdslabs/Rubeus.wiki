@@ -6,12 +6,12 @@
 Created by SDSLabs with :heart: <br>
 </p>
 
-In this tutorial, we will be learning how to start with using Rubeus to make a simple ping-pong game.
+In this tutorial, we will be learning how to start with using Rubeus to make a simple ping-pong game. You will see that the game code is already provided inside the `Game/` folder. Before starting, we prefer you make a backup of this folder elsewhere and delete all the contents inside `Game/`.
 
 ### Goals
 1. Setting up Rubeus
 2. Setting up broCLI
-3. Using let's to start a Rubeus project
+3. Using broCLI to start a Rubeus project
 4. Creating a ping-pong game
 5. Testing your ping-pong game
 6. Packaging and distributing your project
@@ -48,7 +48,7 @@ You will see this on success:
 <br>bro > New game 'ping_pong' created at D:\CPP Projects\Rubeus Project\Rubeus\RubeusCore\Game\ping_pong
 
 
-3. Now decide on a level name. If you expect to create a main menu for your game, you can just name your level as "main_menu". But for now, we are going to jump right into the main game. Let's call it `play_level`. Now generate a level by running:
+3. Now decide on a level name. If you expect to create the main menu for your game, you can just name your level as "main_menu". But for now, we are going to jump right into the main game. Let's call it `play_level`. Now generate a level by running:
 ```shell
 $ ./bro.exe createlevel ping_pong play_level
 ```
@@ -75,7 +75,7 @@ You will see this:
 Nice! Now all of our objects are in place. We are done with broCLI for now.
 
 ## 4. Creating a ping-pong game
-1. Now that all of our objects and levels are in place, lets have a look at the file structure inside `/RubeusCore/Game`
+1. Now that all of our objects and levels are in place, let us have a look at the file structure inside `/RubeusCore/Game`
 ```cpp
 Game/
 │   user_init.cpp
@@ -131,12 +131,12 @@ paddle * rightPaddle = new paddle();
 
 We do not need to delete these game objects later.
 
-At this moment you will also see that we haven't provided any arguments to the contructors. Let's do that together now!
+At this moment you will also see that we haven't provided any arguments to the constructors. Let's do that together now!
 We recommend having the `RGameObject()` documentation open as you go through this section of the tutorial. Open [this](https://blog.sdslabs.co/Rubeus/html/class_rubeus_1_1_r_game_object.html#af7651813b93b5f305335f29f56fc23f0) in a new tab and see if you can come up with the initialisations. 
 
 Once you are done with it, go on to initialise the `rightPaddle` and the `leftPaddle` objects. Use the `Tab` key at the documentation to search for class names like `ABoxCollider`, which you will be needing to provide a collider to your paddle.
 
-> Quick primer on colliders: Colliders are specified areas on the screen which if collide a.k.a. overlap with another collider, will trigger the `onHit()` function of the game object that they are a part of. It is a way of emulating real-life collisions in a virtual environment. 
+> Quick primer on colliders: Colliders are specified areas on the screen which if collide a.k.a. overlap with another collider will trigger the `onHit()` function of the game object that they are a part of. It is a way of emulating real-life collisions in a virtual environment. 
 
 You will also need to look up the `Vector3D` struct inside the `RML` namespace.
 
@@ -199,4 +199,120 @@ void ball::onMessage(Rubeus::Message * msg)
 }
 ```
 
+Our objective is to turn the gravity to 0 and also add a bit of a momentum to the ball before the game starts.
+
+This means we need to add stuff to the `begin()` function. Now we need to know that every physics-enabled object has a physics object inside it which in turn also has the collider object. The collider object also has information about what physical constants affect our object's location.
+
+Our first task is to gain access to the collider through the physics object of the ball inside the `begin()` function.
+
+Next we need to find the `APhysicsMaterial` object inside the collider. After which we need to find the gravity constant and turn its vertical component to `0.0f`.
+
+See if you can figure how to do this with the help of the documentation here `https://blog.sdslabs.com/Rubeus`.
+
+Your `ball::begin()` function should look like this:
+```cpp
+void ball::begin()
+{
+    this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
+}
+```
+
+Let's run and test this quickly. You will see that the ball stays on screen but the paddles still drop down, which is normal because we haven't disabled the gravity for the paddles.
+
+Open `object.paddle.cpp` and make sure the `paddle::begin()` function looks like this:
+```cpp
+void paddle::begin()
+{
+    this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
+}
+```
+
+Now do a test run and the objects should now stay in their place.
+
+Let us also set up the controls for the game. Pressing the `UP` keys should add a vertically upward velocity to the paddles and vice-versa for pressing the `DOWN` key.
+
+Input Manager is present inside the Engine object pointer inside the `Rubeus` namespace. You will need to gain access to it and register a keybinding for each key.
+
+Add the keybindings inside the `paddle::begin()` functions likewise:
+```cpp
+void paddle::begin()
+{
+    this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
+
+    auto * inputManager = Rubeus::Engine->getCurrentLevelInputManager();
+
+    inputManager->addKeyToKeyBinding("Ascend", Rubeus::EKeyboardKeys::__UP);
+    inputManager->addKeyToKeyBinding("Descend", Rubeus::EKeyboardKeys::__DOWN);
+}
+```
+
+Next task is querying for these keys inside the `paddle::tick()` functions to check if the keys are pressed and add to the momentum accordingly.
+
+```cpp
+void paddle::tick()
+{
+	if (Rubeus::Engine->getCurrentLevelInputManager()->isKeyBindingPressed("Ascend"))
+	{
+		this->m_PhysicsObject->m_Collider->m_Momentum.y = +3.0f;
+	}
+	else if (Rubeus::Engine->getCurrentLevelInputManager()->isKeyBindingPressed("Descend"))
+	{
+		this->m_PhysicsObject->m_Collider->m_Momentum.y = -3.0f;
+	}
+	else
+	{
+		this->m_PhysicsObject->m_Collider->m_Momentum.y = 0.0f;
+	}
+
+	this->m_PhysicsObject->m_Collider->m_Momentum.x = 0.0f;   // You need to lock the x axis movement for this game to function as expected
+}
+```
+
+Try running the game now. You might be shocked to notice that your utterly simple code is not working. The paddles will not respond to the key presses yet.
+
+We need to realise that `tick()` functions are very costly in terms of performance, but only when you do costly operations in them. This is why the `tick()` functions of all objects are turned OFF by default. You will need to turn the tick functions ON manually inside the `paddle::begin()` function. 
+
+In addition to this, it is important to know that that Awerere, which is the Physics engine Rubeus uses, regards masses that are greated than 1,000,000 as immovable objects. Since our paddles in fact should not be moveable by the physics engine, we also need to set the mass accordingly. Now your `paddle::begin()` function will look like this:
+
+```cpp
+void paddle::begin()
+{
+	this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
+
+	auto * inputManager = Rubeus::Engine->getCurrentLevelInputManager();
+
+	inputManager->addKeyToKeyBinding("Ascend", Rubeus::EKeyboardKeys::__UP);
+	inputManager->addKeyToKeyBinding("Descend", Rubeus::EKeyboardKeys::__DOWN);
+
+        this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Mass = 1000000.0f;  // <--- This line is a new addition
+	this->m_ThisTicks = true;                                                  // <--- This line is a new addition
+}
+```
+
+Let us try running the game. You can now control the paddles! *Give yourself a big pat on the back*
+
+We are now finishing the game, but we can see there is not much we can do right now if the ball isn't moving.
+
+Open `object.ball.cpp` and add a bit of momentum to the ball before the game starts with this:
+```cpp
+void ball::begin()
+{
+	this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
+	this->m_PhysicsObject->m_Collider->m_Momentum.x = 1.0f;       // <--This line is a new addition
+}
+```
+
+## 5. Testing your ping-pong game
+
+Hit build (or F5 on Visual Studio) and see your first Rubeus game in action! Now you have the time to play it a bit yourself and then we can move on to distributing the game to your friends!
+
+## Packaging and distributing your project
+
+Now it is the time to package your project. Make a `output/` directory in your file system (it doesn't matter where it is).
+
+Follow the steps given below to package your game:
+1. Copy all the files from in build directory (This is user dependent. For VS users, it is all the files inside `RubeusCore/Debug`, for VSCode users it may be a single binary inside `RubeusCore/` itself).
+2. Copy the folders `RubeusCore/Assets` and `RubeusCore/Shaders` to `output/`
+3. Rename `RubeusCore.exe` (for Linux is it simply `RubeusCore`) to `ping_pong.exe` (for Linux, it may just be `ping_pong`. Linux doesn't seem to mind the extensions too often.)
+4. Share your `output/` folder with your friends and have fun!
 
