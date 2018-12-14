@@ -93,7 +93,7 @@ Game/
 ```
 2. Open up the Rubeus directory/solution in your text-editor/IDE. We recommend Visual Studio on Windows and Visual Studio Code on Linux-like distributions. 
 
-3. Open `user_init.cpp`. This is the file where you will be initialising all the game objects and levels that your game requires. You may only also define your own functions here for future use. You may remove the comments inside `user_init.cpp` for now.
+3. Open `user_init.cpp`. This is the file where you will be initialising all the game objects and levels that your game requires. You may also define your own functions here for future use. You may also remove the comments inside `user_init.cpp` for now.
 
 4. Open `user_init.h`. This is the file which will contain all the declarations for your classes that extend the Rubeus game object classes, levels etc. You can also add your own helper function declarations here. Make Rubeus aware of your levels and objects by adding the following snippet to your `user_init.h` file:
 
@@ -111,10 +111,92 @@ Good job! We are done with `user_init.h` for now. Let's move on to `user_init.cp
 ```cpp
 std::string startupLevel = "play_level";
 ```
-Rubeus puts the responsibility of instantiating the levels and game objects entirely onto the user so as to 
+Rubeus puts the responsibility of instantiating the levels and game objects entirely onto the user so as to give full control on with what properties objects and levels are created.
 
+Let's instantiate our `play_level`:
 
+```cpp
+play_level * playLevel = new play_level("play_level");
+```
 
+You will see what we have done is that we have created a pointer to a heap-allocated object. We don't need to delete this object later because Rubeus will do that for us. *Yay!*
 
+Let us also create our paddles:
+
+```cpp
+paddle * leftPaddle = new paddle();
+
+paddle * rightPaddle = new paddle();
+```
+
+We do not need to delete these game objects later.
+
+At this moment you will also see that we haven't provided any arguments to the contructors. Let's do that together now!
+We recommend having the `RGameObject()` documentation open as you go through this section of the tutorial. Open [this](https://blog.sdslabs.co/Rubeus/html/class_rubeus_1_1_r_game_object.html#af7651813b93b5f305335f29f56fc23f0) in a new tab and see if you can come up with the initialisations. 
+
+Once you are done with it, go on to initialise the `rightPaddle` and the `leftPaddle` objects. Use the `Tab` key at the documentation to search for class names like `ABoxCollider`, which you will be needing to provide a collider to your paddle.
+
+> Quick primer on colliders: Colliders are specified areas on the screen which if collide a.k.a. overlap with another collider, will trigger the `onHit()` function of the game object that they are a part of. It is a way of emulating real-life collisions in a virtual environment. 
+
+You will also need to look up the `Vector3D` struct inside the `RML` namespace.
+
+You will most likely end up with a bunch of initialisations that look like this:
+```cpp
+paddle * leftPaddle = new paddle("left_paddle", "play_level", 0.0f, 0.0f, 0.5f, 3.0f,
+				 "Assets/debug.png", true,
+				 Rubeus::Awerere::EColliderType::BOX,
+		           	 new Rubeus::Awerere::ABoxCollider(RML::Vector3D(0.0f, 0.0f, 1.0f),
+	      		         RML::Vector3D(0.5f, 3.0f, 1.0f)),
+				 true);
+
+paddle * rightPaddle = new paddle("right_paddle", "play_level", 15.5f, 0.0f, 0.5f, 3.0f,
+				  "Assets/debug.png", true,
+				  Rubeus::Awerere::EColliderType::BOX,
+				  new Rubeus::Awerere::ABoxCollider(RML::Vector3D(15.5f, 0.0f, 1.0f),															 
+                                                                    RML::Vector3D(16.0f, 3.0f, 1.0f)),
+				  true);
+
+ball * Ball = new ball("ball", "play_level", 8.0f, 4.5f, 0.5f, 0.5f,
+		       "Assets/debug.png", true,
+	       	       Rubeus::Awerere::EColliderType::BOX,
+		       new Rubeus::Awerere::ABoxCollider(RML::Vector3D(8.0f, 4.5f, 1.0f),
+							 RML::Vector3D(8.5f, 5.0f, 1.0f)),
+		       true);
+```
+
+Even if you didn't manage to get a similar result, just copy and paste and use our definitions for now.
+
+Now take a deep breath and build your project. (Press F5 on Visual Studio or press the launch button on the Debug tab in Visual Studio Code, or use the build function in your text editor/IDE)
+
+You will see that a window loads up with [this at first](https://ibb.co/KNKDHXz). But with time all your objects fall to the ground. This is because all objects have gravity enabled by default. Let's not do that for now. We will achieve this in the object files. Our job is done inside `user_init.cpp`.
+
+6. Open `Game/ping_pong/engine_files/object.ball.cpp`. You will see mainly these functions already present there:
+
+```cpp
+#include "object.ball.h"               // This is a necessary header file inclusion so that this file is able to access the ball class
+
+void ball::begin()
+{
+    // This function is called only once before is started
+}
+
+void ball::onHit(RGameObject * hammer, RGameObject * nail, const Rubeus::Awerere::ACollideData & collisionData)
+{
+    // This function is only called if the object has physics enabled 
+    // and only when the collider of this object collides with another collider.
+    // This function will remain empty for now.
+}
+
+void ball::tick()
+{
+    // This function is called once every frame.
+}
+
+void ball::onMessage(Rubeus::Message * msg)
+{
+    // This function will be of use later when v2.0 releases.
+    // Just let this be empty for now.
+}
+```
 
 
