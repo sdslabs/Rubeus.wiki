@@ -205,7 +205,7 @@ This means we need to add stuff to the `begin()` function. Now we need to know t
 
 Our first task is to gain access to the collider through the physics object of the ball inside the `begin()` function.
 
-Next we need to find the `APhysicsMaterial` object inside the collider. After which we need to find the gravity constant and turn its vertical component to `0.0f`.
+Next, we need to find the `APhysicsMaterial` object inside the collider. After which we need to find the gravity constant and turn its vertical component to `0.0f`.
 
 See if you can figure how to do this with the help of the documentation here `https://blog.sdslabs.com/Rubeus`.
 
@@ -272,7 +272,7 @@ Try running the game now. You might be shocked to notice that your utterly simpl
 
 We need to realise that `tick()` functions are very costly in terms of performance, but only when you do costly operations in them. This is why the `tick()` functions of all objects are turned OFF by default. You will need to turn the tick functions ON manually inside the `paddle::begin()` function. 
 
-In addition to this, it is important to know that that Awerere, which is the Physics engine Rubeus uses, regards masses that are greated than 1,000,000 as immovable objects. Since our paddles in fact should not be moveable by the physics engine, we also need to set the mass accordingly. Now your `paddle::begin()` function will look like this:
+In addition to this, it is important to know that Awerere, which is the physics engine Rubeus uses, regards masses that are greater than 1,000,000 kg as immovable objects. Since our paddles, in fact, should not be movable by the physics engine, we also need to set the mass accordingly. Now your `paddle::begin()` function will look like this:
 
 ```cpp
 void paddle::begin()
@@ -308,7 +308,7 @@ Hit build (or F5 on Visual Studio) and see your first Rubeus game in action! Now
 
 ## 6. Packaging and distributing your project
 
-Now it is the time to package your project. Make a `output/` directory in your file system (it doesn't matter where it is).
+Now it is the time to package your project. Make an `output/` directory in your file system (it doesn't matter where it is).
 
 Follow the steps given below to package your game:
 1. Copy all the files from in build directory (This is user dependent. For VS users, it is all the files inside `RubeusCore/Debug`, for VSCode users it may be a single binary inside `RubeusCore/` itself).
