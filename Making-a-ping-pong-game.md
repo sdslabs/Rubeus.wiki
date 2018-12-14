@@ -306,7 +306,7 @@ void ball::begin()
 
 Hit build (or F5 on Visual Studio) and see your first Rubeus game in action! Now you have the time to play it a bit yourself and then we can move on to distributing the game to your friends!
 
-## Packaging and distributing your project
+## 6. Packaging and distributing your project
 
 Now it is the time to package your project. Make a `output/` directory in your file system (it doesn't matter where it is).
 
