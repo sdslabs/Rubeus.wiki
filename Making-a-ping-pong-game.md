@@ -311,7 +311,7 @@ Hit build (or F5 on Visual Studio) and see your first Rubeus game in action! Now
 Now it is the time to package your project. Make an `output/` directory in your file system (it doesn't matter where it is).
 
 Follow the steps given below to package your game:
-1. Copy all the files from in build directory (This is user dependent. For VS users, it is all the files inside `RubeusCore/Debug`, for VSCode users it may be a single binary inside `RubeusCore/` itself).
+1. Copy all the files from the build directory (This is user dependent. For VS users, it is all the files inside `RubeusCore/Debug`, for VSCode users it may be a single binary inside `RubeusCore/` itself) to the `output/` directory.
 2. Copy the folders `RubeusCore/Assets` and `RubeusCore/Shaders` to `output/`
 3. Rename `RubeusCore.exe` (for Linux is it simply `RubeusCore`) to `ping_pong.exe` (for Linux, it may just be `ping_pong`. Linux doesn't seem to mind the extensions too often.)
 4. Share your `output/` folder with your friends and have fun!
