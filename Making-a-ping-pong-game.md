@@ -177,7 +177,7 @@ You will see that a window loads up with [this at first](https://ibb.co/KNKDHXz)
 
 void ball::begin()
 {
-    // This function is called only once before is started
+    // This function is called only once before the level is started
 }
 
 void ball::onHit(RGameObject * hammer, RGameObject * nail, const Rubeus::Awerere::ACollideData & collisionData)
