@@ -17,7 +17,7 @@ In this tutorial, we will be learning how to start with using Rubeus to make a s
 6. Packaging and distributing your project
 
 ## 1. Setting up Rubeus
-1. Follow [setup instructions](../SETUP.md) to have a working copy of Rubeus on your machine. It may take a while to build all dependencies but hang tight! It will too, pass.
+1. Follow [setup instructions](https://github.com/sdslabs/Rubeus/blob/master/SETUP.md) to have a working copy of Rubeus on your machine. It may take a while to build all dependencies but hang tight! It will too, pass.
 2. You may test the project by building and running in your development environment. You will get some errors saying that the compiler cannot find some `user_init.h` file. This is normal. You will have to set up a Rubeus project first to test run your game. This is where `broCLI` comes into play.
 
 ## 2. Setting up broCLI
