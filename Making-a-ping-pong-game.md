@@ -207,7 +207,7 @@ Our first task is to gain access to the collider through the physics object of t
 
 Next, we need to find the `APhysicsMaterial` object inside the collider. After which we need to find the gravity constant and turn its vertical component to `0.0f`.
 
-See if you can figure how to do this with the help of the documentation here `https://blog.sdslabs.com/Rubeus`.
+See if you can figure how to do this with the help of the documentation [here](https://blog.sdslabs.com/Rubeus).
 
 Your `ball::begin()` function should look like this:
 ```cpp
