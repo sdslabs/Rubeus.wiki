@@ -1,5 +1,5 @@
-<p>
-<h1 align=center><strong>Rubeus Engine</strong></h1>
+<p align=center>
+<img src="https://github.com/sdslabs/Rubeus/blob/master/ReadmeAssets/rubeus_light.png">
 <p/>
 
 <p align=center>
