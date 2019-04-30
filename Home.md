@@ -6,12 +6,12 @@
 Created by SDSLabs with :heart: <br>
 </p>
 
-**Rubeus** is a 2D game engine aimed at developing custom game concepts, that anyone can use and mould into suiting their own needs. Rubeus is mainly directed at rendering 2D pixel graphics retro games.
+**Rubeus** is a 2D game engine aimed at developing custom game concepts, that anyone can use and mold into suiting their own needs. Rubeus is mainly directed at rendering 2D pixel graphics retro games.
 
 ## Getting Started
 Rubeus' wiki section aims at serving as a developer's guide to using Rubeus. 
 
-Each entry has sample code for the user to help the users understand the Rubeus API. However, each entry also has a contributor's guide which aims at explaining the workflow of the engine to people who would like to contribute code to Rubeus. It is recommended to the contributors to read both the user and the contributor guides.
+Each entry has a sample code snippet for the user to help understand the Rubeus API. However, each entry also has a contributor's guide which aims at explaining the workflow of the engine to people who would like to contribute code to Rubeus. It is recommended to the contributors to read both the user and the contributor guides.
 
 If you want to dive directly into a tutorial on how to use Rubeus, then hop over to a quick tutorial on **[[Making a ping-pong game]]**.
 
@@ -20,7 +20,7 @@ The development on Rubeus is inspired by a lot of popular, well-documented game 
 
 Feel free to fork this repo and add any custom feature. However, if you feel Rubeus could use your feature as an enhancement then we won't stop you from opening a PR 😄  .
 
-You can also reach out to us on [chat.sdslabs.co](https://chat.sdslabs.co).
+Join the Discord server (https://discord.gg/Cva2VFQ) or you can also reach out to us on [chat.sdslabs.co](https://chat.sdslabs.co).
 
 ## Current Status
 The Rubeus engine v2.0 is currently under active development, which means you can use v1.0 for production. Follow the [contributing guidelines](https://github.com/sdslabs/Rubeus/blob/master/CONTRIBUTING.md) to partake in the development process.
