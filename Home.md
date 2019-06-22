@@ -1,5 +1,5 @@
 <p align=center>
-<img src="https://github.com/sdslabs/Rubeus/blob/master/ReadmeAssets/rubeus_light.png">
+<img src="https://github.com/sdslabs/Rubeus/blob/v2/ReadmeAssets/rubeus_light.png">
 <p/>
 
 <p align=center>
