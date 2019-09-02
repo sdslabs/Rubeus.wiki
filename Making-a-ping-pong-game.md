@@ -18,78 +18,77 @@ In this tutorial, we will be learning how to start with using Rubeus to make a s
 
 ## 1. Setting up Rubeus
 1. Follow [setup instructions](https://github.com/sdslabs/Rubeus/blob/v2/SETUP.md) to have a working copy of Rubeus on your machine. It may take a while to build all dependencies but hang tight! It will too, pass.
-2. You may test the project by building and running in your development environment. You will get some errors saying that the compiler cannot find some `user_init.h` file. This is normal. You will have to set up a Rubeus project first to test run your game. This is where `broCLI` comes into play.
+2. You may test the project by building and running in your development environment. You will get some errors saying that the compiler cannot find some `user_init.h` file. This is normal. You will have to set up a Rubeus project first to test run your game. This is where Project Manager comes into play.
 
-## 2. Setting up broCLI
-1. Get the `broCLI` binary for your platform from [here](https://github.com/sdslabs/broCLI/releases).
-2. Extract the compressed file to a convenient location. It doesn't matter where you extract broCLI.
-3. Let broCLI know where your `Rubeus/RubeusCore/Game` folder is: 
+## 2. Setting up Project Manager
+[Windows](https://github.com/sdslabs/Rubeus/blob/v2/SETUP_WINDOWS.md)
 
-**You may have to invoke broCLI using `./bro.exe` on Windows**
-```shell
-$ bro --config /__absolute path to where you cloned Rubeus__/Rubeus/RubeusCore/Game/
-```
-You will see something like this on success:
+[Linux](https://github.com/sdslabs/Rubeus/blob/v2/SETUP_LINUX.md)
 
-> bro > Config written successfully
+**In Windows the binary could be present in Rubeus/RubeusCore/ProjectManager/Debug depending upon the build mode set in VS, in case you decide to build your own**
 
-4. Nice! broCLI now knows where to generate the Rubeus project files
+You will see something like this on running the executable:
 
-## 3. Using broCLI to start a Rubeus project
-1. Navigate to where the `bro` program exists.
-2. Decide on a name for your game. We are going to use `ping_pong` for now. Now create a game by running:
-```shell
-$ ./bro creategame ping_pong
-```
-You will see this on success:
+![ERROR: Couldn't load Photo](https://i.imgur.com/NI5IhNP.png)
 
-> bro > Creating 'user_init.h'...
-<br>bro > Creating 'user_init.cpp'...
-<br>bro > New game 'ping_pong' created at D:\CPP Projects\Rubeus Project\Rubeus\RubeusCore\Game\ping_pong
+Enter the Rubeus root directory and hit OK:
 
+![ERROR: Couldn't load Photo](https://i.imgur.com/wDlN0re.png)
 
-3. Now decide on a level name. If you expect to create the main menu for your game, you can just name your level as "main_menu". But for now, we are going to jump right into the main game. Let's call it `play_level`. Now generate a level by running:
-```shell
-$ ./bro.exe createlevel ping_pong play_level
-```
+4. Nice! Project Manager now knows where to generate the Rubeus project files
 
-You will get this on success:
+## 3. Using Project Manager to start a Rubeus project
 
-> bro > New level 'play_level' created!
-4. A ping-pong game needs two important types of objects, i.e. a ball and two paddles. Let us create a ball game object in our game:
-```shell
-$ ./bro.exe createobject ping_pong ball
-```
+**Note- Make sure to name your project something other then the sample project ping_pong or delete the sample project by right-clicking on it before proceeding further-**
 
-You will see something like this:
-> bro > New object 'ball' created!
+![ERROR: Couldn't load Photo](https://i.imgur.com/0tElLRv.png)
 
-Create a paddle game object by running:
-```shell
-$ ./bro.exe createobject ping_pong paddle
-```
+Follow the steps as shown in proceeding screenshots:
 
-You will see this:
-> bro > New object 'paddle' created!
+![ERROR: Couldn't load Photo](https://i.imgur.com/MNXKGO1.png)
 
-Nice! Now all of our objects are in place. We are done with broCLI for now.
+![ERROR: Couldn't load Photo](https://i.imgur.com/a4G6mZg.png)
+
+On clicking `Create`:
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/hE5SZ3b.png)
+
+On clicking `ping_pong`:
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/EAIFsiR.png)
+
+Now decide on a level name. If you expect to create the main menu for your game, you can just name your level as "main_menu". But for now, we are going to jump right into the main game. Let's call it `play_level`. now enter `play_level` in the textbox and click Create New Level
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/JTzgLH8.png)
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/qhQTuoh.png)
+
+4. A ping-pong game needs two important types of objects, i.e. a ball and two paddles. Let us create ball and paddle game objects in our game:
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/J7FYyZg.png)
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/X9wJNlA.png)
+
+![ERROR: Couldn't load Photo](https://i.imgur.com/W2lhdYb.png)
+
+Click on `USE THIS PROJECT` to run the relevant cmake
+
+Nice! Now all of our objects are in place. We are done with Project Manager for now.
 
 ## 4. Creating a ping-pong game
 1. Now that all of our objects and levels are in place, let us have a look at the file structure inside `/RubeusCore/Game`
 ```cpp
 Game/
-│   user_init.cpp
-│   user_init.h  
-│
-└───ping_pong/
-    │
-    └───engine_files/
-            level.play_level.cpp
-            level.play_level.h
-            object.ball.cpp
-            object.ball.h
-            object.paddle.cpp
-            object.paddle.h
+└── ping_pong
+    ├── engine_files
+    │   ├── level.play_level.cpp
+    │   ├── level.play_level.h
+    │   ├── object.ball.cpp
+    │   ├── object.ball.h
+    │   ├── object.paddle.cpp
+    │   └── object.paddle.h
+    ├── user_init.cpp
+    └── user_init.h
 ```
 2. Open up the Rubeus directory/solution in your text-editor/IDE. We recommend Visual Studio on Windows and Visual Studio Code on Linux-like distributions. 
 
@@ -99,11 +98,11 @@ Game/
 
 ```cpp
 // Levels
-#include "ping_pong/engine_files/level.play_level.h"
+#include "engine_files/level.play_level.h"
 
 // Objects
-#include "ping_pong/engine_files/object.ball.h"
-#include "ping_pong/engine_files/object.paddle.h"
+#include "engine_files/object.ball.h"
+#include "engine_files/object.paddle.h"
 ```
 Good job! We are done with `user_init.h` for now. Let's move on to `user_init.cpp`
 
@@ -116,7 +115,7 @@ Rubeus puts the responsibility of instantiating the levels and game objects enti
 Let's instantiate our `play_level`:
 
 ```cpp
-play_level * playLevel = new play_level("play_level");
+Lplay_level * playLevel = new Lplay_level("play_level");
 ```
 
 You will see what we have done is that we have created a pointer to a heap-allocated object. We don't need to delete this object later because Rubeus will do that for us. *Yay!*
@@ -124,9 +123,9 @@ You will see what we have done is that we have created a pointer to a heap-alloc
 Let us also create our paddles:
 
 ```cpp
-paddle * leftPaddle = new paddle();
+Opaddle * leftPaddle = new Opaddle();
 
-paddle * rightPaddle = new paddle();
+Opaddle * rightPaddle = new Opaddle();
 ```
 
 We do not need to delete these game objects later.
@@ -142,21 +141,21 @@ You will also need to look up the `Vector3D` struct inside the `RML` namespace.
 
 You will most likely end up with a bunch of initialisations that look like this:
 ```cpp
-paddle * leftPaddle = new paddle("left_paddle", "play_level", 0.0f, 0.0f, 0.5f, 3.0f,
+Opaddle * leftPaddle = new Opaddle("left_paddle", "play_level", 0.0f, 0.0f, 0.5f, 3.0f,
 				 "Assets/debug.png", true,
 				 Rubeus::Awerere::EColliderType::BOX,
 		           	 new Rubeus::Awerere::ABoxCollider(RML::Vector3D(0.0f, 0.0f, 1.0f),
 	      		         RML::Vector3D(0.5f, 3.0f, 1.0f)),
 				 true);
 
-paddle * rightPaddle = new paddle("right_paddle", "play_level", 15.5f, 0.0f, 0.5f, 3.0f,
+Opaddle * rightPaddle = new Opaddle("right_paddle", "play_level", 15.5f, 0.0f, 0.5f, 3.0f,
 				  "Assets/debug.png", true,
 				  Rubeus::Awerere::EColliderType::BOX,
 				  new Rubeus::Awerere::ABoxCollider(RML::Vector3D(15.5f, 0.0f, 1.0f),															 
                                                                     RML::Vector3D(16.0f, 3.0f, 1.0f)),
 				  true);
 
-ball * Ball = new ball("ball", "play_level", 8.0f, 4.5f, 0.5f, 0.5f,
+Oball * Ball = new Oball("ball", "play_level", 8.0f, 4.5f, 0.5f, 0.5f,
 		       "Assets/debug.png", true,
 	       	       Rubeus::Awerere::EColliderType::BOX,
 		       new Rubeus::Awerere::ABoxCollider(RML::Vector3D(8.0f, 4.5f, 1.0f),
@@ -166,33 +165,33 @@ ball * Ball = new ball("ball", "play_level", 8.0f, 4.5f, 0.5f, 0.5f,
 
 Even if you didn't manage to get a similar result, just copy and paste and use our definitions for now.
 
-Now take a deep breath and build your project. (Press F5 on Visual Studio or press the launch button on the Debug tab in Visual Studio Code, or use the build function in your text editor/IDE)
+Now take a deep breath and build your project. (Press F5 on Visual Studio or press the launch button on the Debug tab in Visual Studio Code, or use the build function in your text editor/IDE for Windows OR Run `make` then run the `RubeusCore` executable present in `Rubeus/RubeusCore/` for Linux)
 
 You will see that a window loads up with [this at first](https://ibb.co/KNKDHXz). But with time all your objects fall to the ground. This is because all objects have gravity enabled by default. Let's not do that for now. We will achieve this in the object files. Our job is done inside `user_init.cpp`.
 
 6. Open `Game/ping_pong/engine_files/object.ball.cpp`. You will see mainly these functions already present there:
 
 ```cpp
-#include "object.ball.h"               // This is a necessary header file inclusion so that this file is able to access the ball class
+#include "object.ball.h"               // This is a necessary header file inclusion so that this file is able to access the Oball class
 
-void ball::begin()
+void Oball::begin()
 {
     // This function is called only once before the level is started
 }
 
-void ball::onHit(RGameObject * hammer, RGameObject * nail, const Rubeus::Awerere::ACollideData & collisionData)
+void Oball::onHit(RGameObject * hammer, RGameObject * nail, const Rubeus::Awerere::ACollideData & collisionData)
 {
     // This function is only called if the object has physics enabled 
     // and only when the collider of this object collides with another collider.
     // This function will remain empty for now.
 }
 
-void ball::tick()
+void Oball::tick()
 {
     // This function is called once every frame.
 }
 
-void ball::onMessage(Rubeus::Message * msg)
+void Oball::onMessage(Rubeus::Message * msg)
 {
     // This function will be of use later when v2.0 releases.
     // Just let this be empty for now.
@@ -209,9 +208,9 @@ Next, we need to find the `APhysicsMaterial` object inside the collider. After w
 
 See if you can figure how to do this with the help of the documentation [here](https://blog.sdslabs.co/Rubeus).
 
-Your `ball::begin()` function should look like this:
+Your `Oball::begin()` function should look like this:
 ```cpp
-void ball::begin()
+void Oball::begin()
 {
     this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
 }
@@ -219,9 +218,9 @@ void ball::begin()
 
 Let's run and test this quickly. You will see that the ball stays on screen but the paddles still drop down, which is normal because we haven't disabled the gravity for the paddles.
 
-Open `object.paddle.cpp` and make sure the `paddle::begin()` function looks like this:
+Open `object.paddle.cpp` and make sure the `Opaddle::begin()` function looks like this:
 ```cpp
-void paddle::begin()
+void Opaddle::begin()
 {
     this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
 }
@@ -235,7 +234,7 @@ Input Manager is present inside the Engine object pointer inside the `Rubeus` na
 
 Add the keybindings inside the `paddle::begin()` functions likewise:
 ```cpp
-void paddle::begin()
+void Opaddle::begin()
 {
     this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
 
@@ -246,10 +245,10 @@ void paddle::begin()
 }
 ```
 
-Next task is querying for these keys inside the `paddle::tick()` functions to check if the keys are pressed and add to the momentum accordingly.
+Next task is querying for these keys inside the `Opaddle::tick()` functions to check if the keys are pressed and add to the momentum accordingly.
 
 ```cpp
-void paddle::tick()
+void Opaddle::tick()
 {
 	if (Rubeus::Engine->getCurrentLevelInputManager()->isKeyBindingPressed("Ascend"))
 	{
@@ -270,12 +269,12 @@ void paddle::tick()
 
 Try running the game now. You might be shocked to notice that your utterly simple code is not working. The paddles will not respond to the key presses yet.
 
-We need to realise that `tick()` functions are very costly in terms of performance, but only when you do costly operations in them. This is why the `tick()` functions of all objects are turned OFF by default. You will need to turn the tick functions ON manually inside the `paddle::begin()` function. 
+We need to realise that `tick()` functions are very costly in terms of performance, but only when you do costly operations in them. This is why the `tick()` functions of all objects are turned OFF by default. You will need to turn the tick functions ON manually inside the `Opaddle::begin()` function. 
 
 In addition to this, it is important to know that Awerere, which is the physics engine Rubeus uses, regards masses that are greater than 1,000,000 kg as immovable objects. Since our paddles, in fact, should not be movable by the physics engine, we also need to set the mass accordingly. Now your `paddle::begin()` function will look like this:
 
 ```cpp
-void paddle::begin()
+void Opaddle::begin()
 {
 	this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
 
@@ -295,7 +294,7 @@ We are now finishing the game, but we can see there is not much we can do right 
 
 Open `object.ball.cpp` and add a bit of momentum to the ball before the game starts with this:
 ```cpp
-void ball::begin()
+void Oball::begin()
 {
 	this->m_PhysicsObject->m_Collider->m_PhysicsMaterial.m_Gravity.y = 0.0f;
 	this->m_PhysicsObject->m_Collider->m_Momentum.x = 1.0f;       // <--This line is a new addition
@@ -304,7 +303,7 @@ void ball::begin()
 
 ## 5. Testing your ping-pong game
 
-Hit build (or F5 on Visual Studio) and see your first Rubeus game in action! Now you have the time to play it a bit yourself and then we can move on to distributing the game to your friends!
+Hit build (or F5 on Visual Studio / `make` and run on Linux) and see your first Rubeus game in action! Now you have the time to play it a bit yourself and then we can move on to distributing the game to your friends!
 
 ## 6. Packaging and distributing your project
 
