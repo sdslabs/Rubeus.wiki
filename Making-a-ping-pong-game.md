@@ -10,8 +10,8 @@ In this tutorial, we will be learning how to start with using Rubeus to make a s
 
 ### Goals
 1. Setting up Rubeus
-2. Setting up broCLI
-3. Using broCLI to start a Rubeus project
+2. Setting up Project Manager
+3. Using Project Manager to start a Rubeus project
 4. Creating a ping-pong game
 5. Testing your ping-pong game
 6. Packaging and distributing your project
