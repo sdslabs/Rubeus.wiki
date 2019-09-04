@@ -21,7 +21,7 @@ In this tutorial, we will be learning how to start with using Rubeus to make a s
 2. You may test the project by building and running in your development environment. You will get some errors saying that the compiler cannot find some `user_init.h` file. This is normal. You will have to set up a Rubeus project first to test run your game. This is where Project Manager comes into play.
 
 ## 2. Setting up Project Manager
-[Windows](https://github.com/sdslabs/Rubeus/blob/v2/SETUP_WINDOWS.md)
+Windows- Simply execute ProjectManager.exe supplied in the release
 
 [Linux](https://github.com/sdslabs/Rubeus/blob/v2/SETUP_LINUX.md)
 
