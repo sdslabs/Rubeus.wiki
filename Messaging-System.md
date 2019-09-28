@@ -9,9 +9,32 @@ Created by SDSLabs with :heart:
 Rubeus Message system is an attempt to add asynchronous control to the engine. This is currently in development and will be released in v2.0. However you can see reminiscents of this system in Rubeus v1.0, which will later make up the entire Messaging system.
 
 ## Jargon
+* Message System handles two type of commands:
+  * Engine commands :
+    * These are hardcoded and user cannot modify them.
+    * Deals with the Functions handling different elements of engine.
+      For example:
+      Command `change_window_title` changes the title of the game window.
+      All other engine commands can be found in [message_codes.cpp](https://github.com/sdslabs/Rubeus/blob/v2/RubeusCore/Source/MessageSystem/message_codes.cpp) file.
+  * User Specific commands
+    * User can define these according to the game's need.
+## How to use Message System ?
+To register(i.e. to create or make) a new command for any function,
+```cpp
+RegisterCommand(m_Receiver, m_FuncName, m_Function)                                                               
+// m_Receiver -> object
+// m_FuncName -> string(name) of the command
+// m_Function -> the function to be called on using the registered command.
+```
 
-To be added in v2.0. Allows asynchronous requests to be passed inside the engine without overlapping resources.
+To run any predefined or registered commands, use the following function
+```cpp
+ sendSignal(command, data)
+// command -> name of the command to be run
+// data -> any data/params need to pass to the function , by default set to nNULL
+```
 
 ## Contributor's Guide
 
-All message systems are in place. Every component has an `onMessage()` function that handles all messages sent to that particular component. Rubeus uses Boost.Any to emulate payloads with the messages. We encourage you to delve into the source code and see how exactly some components handle messages and how the message system handles messages delivery.
+The commands(or messages) sent through `SendSignal` function are added to a queue in `messageBus` through `addMessage` function.
+`evaluateMessages()` function runs on a thread which evaluate and processes the commands stored in the queue until it becomes empty. This thread does not terminate until the queue becomes empty. 
