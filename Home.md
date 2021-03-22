@@ -8,7 +8,7 @@ Created by SDSLabs with :heart: <br>
 
 ## Maintenance Notice
 
-Rubeus Engine is not being maintained.
+Rubeus Engine is not being maintained. Reach out to us at our Discord server for any questions you may have.
 
 ---
 
