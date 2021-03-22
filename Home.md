@@ -6,6 +6,12 @@
 Created by SDSLabs with :heart: <br>
 </p>
 
+## Maintenance Notice
+
+Rubeus Engine is not being maintained.
+
+---
+
 **Rubeus** is a 2D game engine aimed at developing custom game concepts, that anyone can use and edit into suiting their own needs. Rubeus is mainly directed at rendering 2D pixel graphics retro games.
 
 ## Getting Started
